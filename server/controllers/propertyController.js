@@ -1,7 +1,6 @@
 const { Property, User } = require('../models');
 const { Op } = require('sequelize');
 
-// Public: browse available properties, with optional filters
 exports.listProperties = async (req, res) => {
   try {
     const { location, minPrice, maxPrice, bedrooms } = req.query;
@@ -37,7 +36,6 @@ exports.getProperty = async (req, res) => {
   }
 };
 
-// Landlord: create a listing
 exports.createProperty = async (req, res) => {
   try {
     const { title, description, address, monthly_rent, bedrooms } = req.body;
@@ -55,7 +53,6 @@ exports.createProperty = async (req, res) => {
   }
 };
 
-// Landlord: update own listing (or admin)
 exports.updateProperty = async (req, res) => {
   try {
     const property = await Property.findByPk(req.params.id);
@@ -88,7 +85,6 @@ exports.deleteProperty = async (req, res) => {
   }
 };
 
-// Landlord: view properties they own
 exports.myProperties = async (req, res) => {
   try {
     const properties = await Property.findAll({ where: { landlord_id: req.user.id } });

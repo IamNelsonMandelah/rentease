@@ -1,6 +1,5 @@
 const { Lease, Property, User } = require('../models');
 
-// Tenant: apply for a lease on a property
 exports.applyForLease = async (req, res) => {
   try {
     const { property_id, start_date, end_date } = req.body;
@@ -25,7 +24,6 @@ exports.applyForLease = async (req, res) => {
   }
 };
 
-// Tenant: view own leases
 exports.myLeases = async (req, res) => {
   try {
     const leases = await Lease.findAll({
@@ -38,7 +36,6 @@ exports.myLeases = async (req, res) => {
   }
 };
 
-// Landlord: view leases on their properties
 exports.landlordLeases = async (req, res) => {
   try {
     const leases = await Lease.findAll({
@@ -53,7 +50,6 @@ exports.landlordLeases = async (req, res) => {
   }
 };
 
-// Landlord: approve a pending lease application
 exports.approveLease = async (req, res) => {
   try {
     const lease = await Lease.findByPk(req.params.id, {
@@ -93,7 +89,6 @@ exports.rejectLease = async (req, res) => {
   }
 };
 
-// Landlord: end an active lease, freeing up the property
 exports.endLease = async (req, res) => {
   try {
     const lease = await Lease.findByPk(req.params.id, {

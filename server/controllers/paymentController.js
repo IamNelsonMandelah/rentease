@@ -1,6 +1,5 @@
 const { Payment, Lease, Property } = require('../models');
 
-// Tenant: make a rent payment against their active lease
 exports.makePayment = async (req, res) => {
   try {
     const { lease_id, amount, method } = req.body;
@@ -26,7 +25,6 @@ exports.makePayment = async (req, res) => {
   }
 };
 
-// Tenant: view own payment history
 exports.myPayments = async (req, res) => {
   try {
     const payments = await Payment.findAll({
@@ -38,7 +36,6 @@ exports.myPayments = async (req, res) => {
   }
 };
 
-// Landlord: view payments received across their properties
 exports.landlordPayments = async (req, res) => {
   try {
     const payments = await Payment.findAll({

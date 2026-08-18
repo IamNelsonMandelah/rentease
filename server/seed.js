@@ -88,7 +88,7 @@ async function seed() {
 
   const properties = await Property.bulkCreate(propertiesData, { returning: true });
 
-  // One active lease (tenant1 renting the Sunrise Apartment) with payment history
+  // brian is already renting the Sunrise apartment, with a few months of payments logged
   const activeLease = await Lease.create({
     property_id: properties[0].id,
     tenant_id: tenant1.id,
@@ -105,7 +105,7 @@ async function seed() {
     { lease_id: activeLease.id, amount: 45000, payment_date: '2026-08-01', method: 'mpesa', status: 'completed' },
   ]);
 
-  // One pending application (tenant2 applying for the townhouse)
+  // faith just applied for the townhouse, still waiting on approval
   await Lease.create({
     property_id: properties[2].id,
     tenant_id: tenant2.id,

@@ -23,8 +23,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 
 const PORT = process.env.PORT || 5000;
 
-// { alter: true } keeps tables in sync with the models during development.
-// Switch to migrations before anything resembling production use.
+// alter:true so schema stays in sync with the models while I'm still building this
 sequelize.sync({ alter: true }).then(() => {
   app.listen(PORT, () => console.log(`RentEase API running on port ${PORT}`));
 }).catch((err) => {

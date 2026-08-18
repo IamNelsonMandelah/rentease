@@ -67,15 +67,12 @@ exports.login = async (req, res) => {
   }
 };
 
-// Simplified reset flow: issues a short-lived token. In production this
-// would be emailed to the user; here it's returned so the frontend can
-// demo the flow end-to-end without an email service dependency.
+// no email service hooked up yet so the token just gets returned directly
 exports.requestPasswordReset = async (req, res) => {
   try {
     const { email } = req.body;
     const user = await User.findOne({ where: { email } });
     if (!user) {
-      // Do not reveal whether the email exists
       return res.json({ message: 'If that email exists, a reset link has been generated' });
     }
 

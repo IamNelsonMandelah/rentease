@@ -1,4 +1,3 @@
-// Usage: roleGuard('admin', 'landlord')
 function roleGuard(...allowedRoles) {
   return (req, res, next) => {
     if (!req.user || !allowedRoles.includes(req.user.role)) {
